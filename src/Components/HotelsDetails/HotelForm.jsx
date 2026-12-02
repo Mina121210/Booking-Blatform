@@ -1,0 +1,144 @@
+import { useEffect, useState } from "react";
+
+export default function HotelForm({ open, onClose }) {
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "auto";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [open]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setShowSuccess(true);
+  };
+
+  const closeSuccess = () => {
+    setShowSuccess(false);
+    onClose();
+  };
+
+  return (
+    <>
+      {/* Booking Modal */}
+      <div
+        onClick={onClose}
+        className={`fixed bg-black/70 inset-0 z-50 flex items-center justify-center backdrop-blur-sm transition-all duration-300 ${
+          open ? "opacity-100 visible" : "opacity-0 invisible"
+        }`}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`relative w-[95%] max-w-4xl rounded-3xl bg-white p-8 shadow-2xl transition-all duration-300 ${
+            open ? "scale-100 translate-y-0" : "scale-95 translate-y-8"
+          }`}
+        >
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 text-2xl hover:text-gray-600"
+          >
+            ✕
+          </button>
+
+          <h2 className="mb-2 text-4xl font-bold">Book Your Stay</h2>
+          <p className="mb-8 text-gray-500">
+            Fill in your details to complete your booking.
+          </p>
+
+          <form
+            onSubmit={handleSubmit}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          >
+            <Field
+              label="Full Name"
+              icon="👤"
+              type="text"
+              placeholder="Enter your full name"
+              required
+            />
+            <Field
+              label="Email"
+              icon="✉️"
+              type="email"
+              placeholder="Enter your email"
+              required
+            />
+            <Field
+              label="Phone Number"
+              icon="📞"
+              type="tel"
+              placeholder="01xxxxxxxxx"
+              pattern="[0-9]{11}"
+              required
+            />
+
+            <div>
+              <label className="flex items-center gap-2 font-semibold">
+                👥 Number of Guests
+              </label>
+              <select
+                required
+                className="mt-2 w-full rounded-xl border p-3 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-200"
+              >
+                <option value="">Select Guests</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+
+            <Field label="Check-in Date" icon="📅" type="date" required />
+            <Field label="Check-out Date" icon="📅" type="date" required />
+
+            <button
+              type="submit"
+              className="rounded-xl duration-300 active:scale-97 bg-blue-800 py-4 font-semibold text-white transition-all hover:bg-blue-900 md:col-span-2"
+            >
+              Confirm Booking
+            </button>
+          </form>
+        </div>
+      </div>
+
+      {/* Success Modal */}
+      {showSuccess && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-lg">
+          <div className="w-[90%] max-w-md rounded-3xl bg-white p-10 text-center shadow-2xl">
+            <div className="mb-5 text-6xl">✅</div>
+            <h3 className="mb-3 text-3xl font-bold text-green-600">
+              Booking Successful!
+            </h3>
+            <p className="mb-8 text-gray-600 leading-7">
+              Your booking has been received successfully.
+              <br />
+              We will contact you shortly to confirm your reservation.
+            </p>
+            <button
+              onClick={closeSuccess}
+              className="w-full duration-300 active:scale-97 rounded-xl bg-blue-800 py-4 font-semibold text-white transition-all hover:bg-blue-700"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Field({ label, icon, ...props }) {
+  return (
+    <div>
+      <label className="mb-1 flex items-center gap-2 font-semibold">
+        {icon} {label}
+      </label>
+      <input
+        {...props}
+        className="mt-2 w-full rounded-xl border p-3 outline-none focus:border-blue-700 focus:ring-4 focus:ring-blue-200"
+      />
+    </div>
+  );
+}
