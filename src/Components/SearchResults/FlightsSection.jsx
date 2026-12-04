@@ -35,15 +35,15 @@ export default function FlightsSection({ onViewDetails, searchData }) {
   function updateMaximumPrice(value) { setMaximumPrice(value); setCurrentPage(1); }
 
   return (
-    <section className="mt-6 rounded-md bg-white shadow-sm shadow-gray-400">
-      <div className="relative flex items-center justify-between p-3">
-        <h2 className="text-[17px] font-semibold">✈ Flights ({filteredFlights.length})</h2>
-        <button type="button" onClick={function () { setShowFilter(!showFilter); }} className="flex items-center gap-2 rounded-md border px-3 py-1 text-sm font-medium duration-300 hover:bg-blue-800 hover:text-white">
+    <section className="mt-6 rounded-md bg-white shadow-sm shadow-gray-400 max-sm:min-w-0">
+      <div className="relative flex items-center justify-between p-3 max-sm:gap-2 max-sm:p-2">
+        <h2 className="text-[17px] font-semibold max-sm:text-sm">✈ Flights ({filteredFlights.length})</h2>
+        <button type="button" onClick={function () { setShowFilter(!showFilter); }} className="flex items-center gap-2 rounded-md border px-3 py-1 text-sm font-medium duration-300 hover:bg-blue-800 hover:text-white max-sm:shrink-0 max-sm:px-2 max-sm:text-xs">
           🔍 Filter
         </button>
 
         {showFilter && (
-          <div className="absolute right-3 top-14 z-40 grid w-[min(360px,calc(100vw-2rem))] grid-cols-2 gap-4 rounded-md border bg-white p-4 shadow-lg">
+          <div className="absolute right-3 top-14 z-40 grid w-[min(360px,calc(100vw-2rem))] grid-cols-2 gap-4 rounded-md border bg-white p-4 shadow-lg max-sm:right-2 max-sm:grid-cols-1 max-sm:gap-2 max-sm:p-3">
             <label className="text-sm font-medium">Airline
               <select value={airline} onChange={function (event) { updateAirline(event.target.value); }} className="mt-1 w-full rounded-md border p-2">
                 <option value="All">All</option>
@@ -57,7 +57,7 @@ export default function FlightsSection({ onViewDetails, searchData }) {
                 <option value="1 Stop">1 Stop</option>
               </select>
             </label>
-            <label className="col-span-2 text-sm font-medium">Maximum Price
+            <label className="col-span-2 text-sm font-medium max-sm:col-span-1">Maximum Price
               <input type="number" min="0" value={maximumPrice} onChange={function (event) { updateMaximumPrice(event.target.value); }} placeholder="Any price" className="mt-1 w-full rounded-md border p-2" />
             </label>
             <button type="button" onClick={function () { setAirline("All"); setStops("All"); setMaximumPrice(""); setCurrentPage(1); }} className="col-span-2 rounded-md border py-2 text-sm font-semibold text-blue-800 hover:bg-blue-50">Clear filters</button>

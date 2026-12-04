@@ -5,7 +5,7 @@ export default function BookingHotel({ hotel }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-md mt-4 mb-4  bg-white shadow-sm shadow-gray-400 p-8">
+    <div className="bg-white rounded-md mt-4 mb-4 shadow-sm shadow-gray-400 p-8">
       <h2 className="text-2xl font-bold mb-10">Your Stay</h2>
 
       {/* Check In & Check Out */}
