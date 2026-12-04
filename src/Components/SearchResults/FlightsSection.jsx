@@ -46,23 +46,23 @@ export default function FlightsSection({ onViewDetails, searchData }) {
         </button>
 
         {showFilter && (
-          <div className="absolute left-2 right-2 top-14 z-40 grid w-auto min-w-0 grid-cols-2 gap-x-3 gap-y-3 rounded-md border-2 border-blue-800 bg-white p-3 shadow-lg sm:left-auto sm:right-3 sm:w-[340px] sm:gap-4 sm:p-4">
+          <div className="absolute left-2 right-2 top-14 z-40 grid w-auto min-w-0 grid-cols-2 gap-x-3 gap-y-3 rounded-md border border-blue-800 bg-white p-3 shadow-lg sm:left-auto sm:right-3 sm:w-[340px] sm:gap-4 sm:p-4">
             <label className="min-w-0 text-xs font-medium text-gray-700 sm:text-sm">Airline
-              <select value={airline} onChange={function (event) { updateAirline(event.target.value); }} className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-800 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm">
+              <select value={airline} onChange={function (event) { updateAirline(event.target.value); }} className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-500 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm">
                 <option value="All">All</option>
                 {Array.from(new Set(flights.map(function (flight) { return flight.airline; }))).map(function (name) { return <option key={name} value={name}>{name}</option>; })}
               </select>
             </label>
             <label className="min-w-0 text-xs font-medium text-gray-700 sm:text-sm">Stops
-              <select value={stops} onChange={function (event) { updateStops(event.target.value); }} className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-800 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm">
+              <select value={stops} onChange={function (event) { updateStops(event.target.value); }} className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-500 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm">
                 <option value="All">All</option><option value="Non-stop">Non-stop</option><option value="1 Stop">1 Stop</option>
               </select>
             </label>
             <label className="min-w-0 text-xs font-medium text-gray-700 sm:text-sm">Minimum Price
-              <input type="number" min="0" value={minimumPrice} onChange={function (event) { updateMinimumPrice(event.target.value); }} placeholder="Any price" className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-800 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm" />
+              <input type="number" min="0" value={minimumPrice} onChange={function (event) { updateMinimumPrice(event.target.value); }} placeholder="Any price" className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-500 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm" />
             </label>
             <label className="min-w-0 text-xs font-medium text-gray-700 sm:text-sm">Maximum Price
-              <input type="number" min="0" value={maximumPrice} onChange={function (event) { updateMaximumPrice(event.target.value); }} placeholder="Any price" className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-800 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm" />
+              <input type="number" min="0" value={maximumPrice} onChange={function (event) { updateMaximumPrice(event.target.value); }} placeholder="Any price" className="mt-1 box-border w-full min-w-0 rounded-md border border-blue-500 bg-white px-2 py-2 text-xs outline-none focus:border-blue-800 sm:px-3 sm:py-2.5 sm:text-sm" />
             </label>
             <button type="button" onClick={function () { setAirline("All"); setStops("All"); setMinimumPrice(""); setMaximumPrice(""); setCurrentPage(1); }} className="col-span-2 w-full rounded-md border border-blue-800 py-2 text-xs font-semibold text-blue-800 transition hover:bg-blue-800 hover:text-white sm:py-2.5 sm:text-sm">Clear filters</button>
           </div>
